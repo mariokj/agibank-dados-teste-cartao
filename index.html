@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dados de teste — GestaoCartaoFatura (Agibank)</title>
+<style>
+  :root {
+    --sf-blue: #0176d3;
+    --sf-navy: #032d60;
+    --ok: #2e844a;
+    --warn: #fe9339;
+    --bg: #f3f3f3;
+    --card: #fff;
+    --border: #e5e5e5;
+    --text: #181818;
+    --muted: #5c5c5c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", "Salesforce Sans", Arial, sans-serif;
+    background: var(--bg); color: var(--text); margin: 0; padding: 24px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 20px; color: var(--sf-navy); margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+  .section { font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .5px; color: var(--muted); margin: 22px 0 8px; }
+  .row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 8px;
+  }
+  .row .label { flex: 0 0 160px; font-size: 13px; color: var(--muted); }
+  .row .val {
+    flex: 1; font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 16px; font-weight: 600; color: var(--text);
+    letter-spacing: .5px; user-select: all;
+  }
+  .row .meta { font-size: 11px; color: var(--muted); font-weight: 400; }
+  button.copy {
+    flex: 0 0 auto; border: 1px solid var(--sf-blue); background: #fff;
+    color: var(--sf-blue); border-radius: 6px; padding: 7px 14px;
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s;
+    min-width: 84px;
+  }
+  button.copy:hover { background: var(--sf-blue); color: #fff; }
+  button.copy.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .phrase {
+    background: #eef4ff; border: 1px dashed var(--sf-blue); border-radius: 8px;
+    padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px;
+  }
+  .phrase .val { flex: 1; font-size: 14px; }
+  .banner {
+    background: #fff4e6; border: 1px solid var(--warn); border-radius: 8px;
+    padding: 12px 14px; font-size: 13px; color: #7a4100; margin: 20px 0 0;
+  }
+  .banner b { color: #7a4100; }
+  .banner.ok { background: #ebf7ee; border-color: var(--ok); color: #1a5631; }
+  .banner.ok b { color: #1a5631; }
+  .legend { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  code { background: #ececec; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .exp {
+    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--ok);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 13px;
+  }
+  .exp .k { color: var(--muted); }
+  .exp .v { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dados de teste — Cartão (CardManagement · autoserviço b07cf3)</h1>
+  <p class="sub">Cliente <b>CLIENTE TESTE</b> · sandbox Agibank · versão <code>_8</code> (auth removida) · atualizado 26/jun · clique em <b>Copiar</b></p>
+
+  <div class="banner ok" style="margin:0 0 18px;">
+    ✅ <b>Cenário atual:</b> a autenticação foi <b>removida</b> do autoserviço — o SuperAgent SOMA autentica no topo e entrega a sessão já verificada. Em produção você entra <b>já autenticado</b>; no preview isolado pode ser pedido o nº de conta (sem SOMA na frente). <b>Limite, fatura e boleto agora retornam valores (mock).</b>
+  </div>
+
+  <div class="section">Identidade (em prod vem do SOMA)</div>
+  <div class="row">
+    <span class="label">CPF (userDocument)</span>
+    <span class="val" id="cpf">000.000.000-00</span>
+    <span class="meta">Account.Document__c · use o CPF de teste do seu sandbox</span>
+    <button class="copy" data-target="cpf">Copiar</button>
+  </div>
+  <div class="row">
+    <span class="label">Account Id</span>
+    <span class="val" id="acc">001XXXXXXXXXXXXXXX</span>
+    <span class="meta">seed A2A · use o Account Id do seu sandbox</span>
+    <button class="copy" data-target="acc">Copiar</button>
+  </div>
+
+  <div class="section">Cartões (últimos 4 dígitos)</div>
+  <div class="row">
+    <span class="label">Cartão final 0214 ⭐</span>
+    <span class="val" id="c3">0214</span>
+    <span class="meta">âncora — 6 actions validadas</span>
+    <button class="copy" data-target="c3">Copiar</button>
+  </div>
+  <div class="row">
+    <span class="label">Cartão final 9605</span>
+    <span class="val" id="c1">9605</span>
+    <span class="meta">conductor (id interno)</span>
+    <button class="copy" data-target="c1">Copiar</button>
+  </div>
+  <div class="row">
+    <span class="label">Cartão final 4643</span>
+    <span class="val" id="c2">4643</span>
+    <span class="meta">conductor (id interno)</span>
+    <button class="copy" data-target="c2">Copiar</button>
+  </div>
+  <p class="legend">⭐ = cartão usado no Cenário A; as 6 actions do CardManagement executaram com sucesso sobre ele. <b>Obs:</b> o mock ignora os dígitos — qualquer final devolve o mesmo payload do 0214.</p>
+
+  <div class="section">Frases prontas — 1 turno</div>
+  <div class="phrase">
+    <span class="val" id="p1">Tenho cartão final 0214, pode verificar?</span>
+    <button class="copy" data-target="p1">Copiar</button>
+  </div>
+  <div class="phrase">
+    <span class="val" id="p2">Qual o limite do meu cartão final 0214?</span>
+    <button class="copy" data-target="p2">Copiar</button>
+  </div>
+  <div class="phrase">
+    <span class="val" id="p3">Quero o resumo das faturas do cartão final 0214</span>
+    <button class="copy" data-target="p3">Copiar</button>
+  </div>
+  <div class="phrase">
+    <span class="val" id="p4">Quero pagar a fatura aberta, me dá a linha de pagamento e o boleto</span>
+    <button class="copy" data-target="p4">Copiar</button>
+  </div>
+
+  <div class="section">Frase para detalhe de fatura — use "segunda" ⚠️</div>
+  <div class="phrase">
+    <span class="val" id="p5">Me mostra os detalhes da segunda fatura</span>
+    <button class="copy" data-target="p5">Copiar</button>
+  </div>
+  <p class="legend">⚠️ "primeira fatura" / "fatura aberta" retornam <code>INVALID_SELECTION</code> no mock (índice 0-based do agente × mock 1-based). Use <b>"segunda fatura"</b> para ver o detalhe funcionar. A corrigir no UAT com o backend real.</p>
+
+  <div class="section">Jornada multi-turno (cole um por vez)</div>
+  <div class="phrase"><span class="val" id="m1">Tenho cartão final 0214, pode verificar?</span><button class="copy" data-target="m1">Copiar</button></div>
+  <div class="phrase"><span class="val" id="m2">Qual o limite?</span><button class="copy" data-target="m2">Copiar</button></div>
+  <div class="phrase"><span class="val" id="m3">Agora me mostra o resumo das faturas</span><button class="copy" data-target="m3">Copiar</button></div>
+  <div class="phrase"><span class="val" id="m4">Detalhes da segunda fatura</span><button class="copy" data-target="m4">Copiar</button></div>
+  <div class="phrase"><span class="val" id="m5">Quero pagar essa fatura, me dá o boleto</span><button class="copy" data-target="m5">Copiar</button></div>
+
+  <div class="section">Resultados esperados (mock)</div>
+  <div class="exp"><span class="k">Limite:</span> <span class="v">total R$ 10.000,00 · disponível R$ 6.500,00 · usado R$ 3.500,00</span></div>
+  <div class="exp"><span class="k">Faturas:</span> <span class="v">2 — aberta (resumo 05/07/2026) · fechada (05/06/2026) · cartão Crédito</span></div>
+  <div class="exp"><span class="k">Detalhe (2ª fatura):</span> <span class="v">vencimento 15/07/2026 · R$ 1.250,00 · status Aberta</span></div>
+  <div class="exp"><span class="k">Boleto:</span> <span class="v">linha TESTE123 · url www.google.com/TESTE123</span></div>
+
+  <div class="banner">
+    ⚠️ <b>Ainda mock no sandbox</b> (valores fixos acima, não reais). 2 limitações conhecidas: o mock <b>ignora os últimos dígitos</b> do cartão e <code>get_invoice_details</code> só aceita <b>índice 1</b> ("segunda"). A validar no UAT com backend real. Detalhes em <code>relatorio-cardmanagement-cenarioA-2026-06-26.md</code> (pasta <code>outputs/2026-06-26-card-testes-mock/</code>).
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.target);
+      var txt = el.textContent.trim();
+      navigator.clipboard.writeText(txt).then(function(){
+        var orig = btn.textContent;
+        btn.textContent = '✓ Copiado';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = orig; btn.classList.remove('copied'); }, 1200);
+      });
+    });
+  });
+</script>
+</body>
+</html>
